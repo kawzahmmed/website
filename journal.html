@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Journal — Elena Marsh</title>
+  <meta name="description"
+        content="Essays and notes on craft, reading, and the writing life by novelist Elena Marsh." />
+  <link rel="canonical" href="https://elenamarsh.example/journal.html" />
+
+  <meta property="og:title" content="Journal — Elena Marsh" />
+  <meta property="og:description" content="Essays and notes on craft, reading, and the writing life." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" />
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var t = localStorage.getItem('em-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/src/css/base.css" />
+  <link rel="stylesheet" href="/src/css/components.css" />
+</head>
+<body>
+
+  {{> header }}
+
+  <main id="main">
+
+    <header class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Journal</p>
+        <h1 class="page-title">Notes &amp; essays</h1>
+        <p class="page-lede">
+          Occasional writing on craft, reading, and the quiet architecture of a
+          writing life. Filter by subject, or expand any entry to read it in place.
+        </p>
+      </div>
+    </header>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="filter-bar" id="post-filters" role="group" aria-label="Filter journal entries"></div>
+
+        <div class="post-list" id="post-list" aria-live="polite"></div>
+        <p class="empty-state" id="post-empty" hidden>No entries under this filter yet.</p>
+      </div>
+    </section>
+
+  </main>
+
+  {{> footer }}
+
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/journal.js"></script>
+</body>
+</html>

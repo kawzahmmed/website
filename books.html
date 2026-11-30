@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Books — Elena Marsh</title>
+  <meta name="description"
+        content="The complete bibliography of Elena Marsh — novels, essays, and short story collections, with blurbs and publication details." />
+  <link rel="canonical" href="https://elenamarsh.example/books.html" />
+
+  <meta property="og:title" content="Books — Elena Marsh" />
+  <meta property="og:description" content="Novels, essays and short stories by Elena Marsh." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" />
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var t = localStorage.getItem('em-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/src/css/base.css" />
+  <link rel="stylesheet" href="/src/css/components.css" />
+</head>
+<body>
+
+  {{> header }}
+
+  <main id="main">
+
+    <header class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Bibliography</p>
+        <h1 class="page-title">Books</h1>
+        <p class="page-lede">
+          Novels, essay collections, and short stories — from 2019 to the
+          forthcoming novel arriving in spring 2026.
+        </p>
+      </div>
+    </header>
+
+    <!-- Featured book (rendered by books.js) -->
+    <section class="section section--tight">
+      <div class="container">
+        <div id="featured-book"></div>
+      </div>
+    </section>
+
+    <!-- Full grid + filter -->
+    <section class="section section--alt">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">All titles</p>
+            <h2 class="section-title">The complete works</h2>
+          </div>
+        </header>
+
+        <div class="filter-bar" id="book-filters" role="group" aria-label="Filter books by type"></div>
+
+        <div class="book-grid" id="book-grid" aria-live="polite"></div>
+        <p class="empty-state" id="book-empty" hidden>No books match this filter.</p>
+      </div>
+    </section>
+
+  </main>
+
+  {{> footer }}
+
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/books.js"></script>
+</body>
+</html>

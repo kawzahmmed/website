@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Elena Marsh — Novelist &amp; Essayist</title>
+  <meta name="description"
+        content="Elena Marsh is a novelist and essayist, author of Salt & Sorrow and The Cartographer's Wife. Winner of the Wren Prize for Fiction." />
+  <link rel="canonical" href="https://elenamarsh.example/" />
+
+  <meta property="og:title" content="Elena Marsh — Novelist & Essayist" />
+  <meta property="og:description" content="Novelist and essayist. Author of Salt & Sorrow." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" />
+
+  <!-- no-flash theme + JS flag -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var t = localStorage.getItem('em-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/src/css/base.css" />
+  <link rel="stylesheet" href="/src/css/components.css" />
+</head>
+<body>
+
+  {{> header }}
+
+  <main id="main">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="container hero-inner">
+
+        <div class="hero-copy">
+          <p class="eyebrow">Novelist &amp; Essayist</p>
+          <h1 class="hero-title">Stories about the places that keep us.</h1>
+          <p class="hero-lede">
+            Elena Marsh writes literary fiction and essays about coastlines,
+            inheritance, and the small hours. Her fourth novel,
+            <em>A Field Guide to Leaving</em>, arrives in spring 2026.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="./books.html">Explore the books</a>
+            <a class="btn btn--ghost" href="./about.html">About Elena</a>
+          </div>
+
+          <ul class="hero-stats">
+            <li><strong>4</strong><span>Novels</span></li>
+            <li><strong>2</strong><span>Collections</span></li>
+            <li><strong>1</strong><span>Wren Prize</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="hero-portrait" aria-hidden="true"><span>EM</span></div>
+          <blockquote class="hero-badge">
+            “A writer of rare quiet force.”
+            <cite>— The Wren Review</cite>
+          </blockquote>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED BOOK (dynamic) ==================== -->
+    <section class="section section--tight">
+      <div class="container">
+        <div id="featured-book"></div>
+      </div>
+    </section>
+
+    <!-- ==================== RECENT JOURNAL ==================== -->
+    <section class="section section--alt">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">From the journal</p>
+            <h2 class="section-title">Notes on craft &amp; life</h2>
+          </div>
+          <a class="link-arrow" href="./journal.html">
+            All entries <span aria-hidden="true">&rarr;</span>
+          </a>
+        </header>
+
+        <div class="post-list">
+          <article class="post-card reveal">
+            <div class="post-head">
+              <div class="post-top">
+                <span class="post-tag">Craft</span>
+                <time datetime="2025-04-18">18 April 2025</time>
+                <span aria-hidden="true">&middot;</span>
+                <span>6 min</span>
+              </div>
+              <h3 class="post-title">On writing the middle</h3>
+              <p class="post-excerpt">
+                Beginnings are a party. Endings are a relief. The middle is where
+                you find out whether you actually have a book.
+              </p>
+              <a class="post-more" href="./journal.html">
+                <span class="post-more-label">Read</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="post-card reveal">
+            <div class="post-head">
+              <div class="post-top">
+                <span class="post-tag">Life</span>
+                <time datetime="2025-03-02">2 March 2025</time>
+                <span aria-hidden="true">&middot;</span>
+                <span>4 min</span>
+              </div>
+              <h3 class="post-title">Notes from a residency</h3>
+              <p class="post-excerpt">
+                Six weeks, one desk, no internet. What actually changed, and what
+                I’d do differently next time.
+              </p>
+              <a class="post-more" href="./journal.html">
+                <span class="post-more-label">Read</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT TEASER ==================== -->
+    <section class="section">
+      <div class="container">
+        <div class="bio-grid">
+          <div class="bio-portrait reveal" aria-hidden="true"><span>EM</span></div>
+          <div class="bio-body reveal">
+            <p class="eyebrow">About</p>
+            <p>
+              Elena Marsh grew up on the North Yorkshire coast and now lives
+              between Whitby and Edinburgh. Her fiction has appeared in
+              <em>The Wren Review</em>, <em>Granta</em>, and <em>The Paris Review</em>.
+            </p>
+            <p>
+              Her 2021 novel <em>The Cartographer’s Wife</em> won the Wren Prize
+              for Fiction and was a <em>Sunday Times</em> bestseller. She teaches
+              fiction at the University of Edinburgh.
+            </p>
+            <a class="link-arrow" href="./about.html" style="margin-top:0.5rem;">
+              Read the full biography <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  {{> footer }}
+
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/books.js"></script>
+</body>
+</html>

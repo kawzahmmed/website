@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>About — Elena Marsh</title>
+  <meta name="description"
+        content="Biography of novelist and essayist Elena Marsh — her writing life, awards, and teaching, from the North Yorkshire coast to Edinburgh." />
+  <link rel="canonical" href="https://elenamarsh.example/about.html" />
+
+  <meta property="og:title" content="About — Elena Marsh" />
+  <meta property="og:description" content="Biography, awards, and writing life." />
+  <meta property="og:type" content="profile" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" />
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var t = localStorage.getItem('em-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/src/css/base.css" />
+  <link rel="stylesheet" href="/src/css/components.css" />
+</head>
+<body>
+
+  {{> header }}
+
+  <main id="main">
+
+    <header class="page-hero">
+      <div class="container">
+        <p class="eyebrow">About</p>
+        <h1 class="page-title">Elena Marsh</h1>
+        <p class="page-lede">
+          Novelist, essayist, and teacher. Writing about coastlines, inheritance,
+          and the small hours since 2019.
+        </p>
+      </div>
+    </header>
+
+    <!-- Bio -->
+    <section class="section">
+      <div class="container">
+        <div class="bio-grid">
+          <div class="bio-portrait reveal" aria-hidden="true"><span>EM</span></div>
+
+          <div class="bio-body reveal">
+            <p>
+              Elena Marsh grew up on the North Yorkshire coast, in a house that
+              looked at the sea from the wrong side of the road. She now lives
+              between Whitby and Edinburgh with a large, opinionated dog.
+            </p>
+            <p>
+              Her fiction has appeared in <em>The Wren Review</em>, <em>Granta</em>,
+              and <em>The Paris Review</em>. Her 2021 novel
+              <em>The Cartographer’s Wife</em> won the Wren Prize for Fiction and
+              was a <em>Sunday Times</em> bestseller. Her essays have been
+              collected in <em>Small Hours</em> (2023).
+            </p>
+            <p>
+              She teaches fiction at the University of Edinburgh, where she is
+              currently at work on her fifth novel.
+            </p>
+            <p>
+              She is represented by Mira Okonkwo at Bellweather Literary.
+              For rights and permissions, please see the
+              <a href="./contact.html">contact page</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section section--alt">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">Timeline</p>
+            <h2 class="section-title">A writing life</h2>
+          </div>
+        </header>
+
+        <ol class="timeline">
+          <li class="reveal">
+            <p class="timeline-year">2019</p>
+            <p class="timeline-text">
+              Debut novel <em>What the River Kept</em> published by Harrow &amp; Vale.
+            </p>
+          </li>
+          <li class="reveal">
+            <p class="timeline-year">2021</p>
+            <p class="timeline-text">
+              <em>The Cartographer’s Wife</em> published; wins the Wren Prize for Fiction.
+            </p>
+          </li>
+          <li class="reveal">
+            <p class="timeline-year">2022</p>
+            <p class="timeline-text">
+              <em>Nine Rooms</em>, a short story collection, published by Field Notes Press.
+            </p>
+          </li>
+          <li class="reveal">
+            <p class="timeline-year">2023</p>
+            <p class="timeline-text">
+              Essay collection <em>Small Hours</em> published; begins teaching at Edinburgh.
+            </p>
+          </li>
+          <li class="reveal">
+            <p class="timeline-year">2024</p>
+            <p class="timeline-text">
+              <em>Salt &amp; Sorrow</em> published to critical acclaim.
+            </p>
+          </li>
+          <li class="reveal">
+            <p class="timeline-year">2026</p>
+            <p class="timeline-text">
+              Forthcoming novel <em>A Field Guide to Leaving</em>, from Harrow &amp; Vale.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Press -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">Press</p>
+            <h2 class="section-title">What people are saying</h2>
+          </div>
+        </header>
+
+        <div class="quote-grid">
+          <figure class="quote-card reveal">
+            <blockquote>“A writer of rare quiet force.”</blockquote>
+            <figcaption><cite>— The Wren Review</cite></figcaption>
+          </figure>
+          <figure class="quote-card reveal">
+            <blockquote>“Marsh writes the sea better than anyone alive.”</blockquote>
+            <figcaption><cite>— The Sunday Times</cite></figcaption>
+          </figure>
+          <figure class="quote-card reveal">
+            <blockquote>“Fiction with the patience of a tide.”</blockquote>
+            <figcaption><cite>— Granta</cite></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  {{> footer }}
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
