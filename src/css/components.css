@@ -84,8 +84,9 @@
 
 .theme-toggle,
 .nav-toggle {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
   border: 1px solid var(--line);
@@ -101,24 +102,25 @@
 [data-theme="dark"] .icon-sun { display: none; }
 [data-theme="light"] .icon-moon { display: none; }
 
+/* Updated hamburger menu styles */
 .nav-toggle {
   display: none;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px; 
 }
 .nav-toggle-bar {
   display: block;
-  width: 1.05rem;
-  height: 1.5px;
+  width: 1.1rem;
+  height: 2px;
   border-radius: 2px;
   background: currentColor;
   transition: transform 0.25s var(--ease);
 }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar:first-of-type {
-  transform: translateY(2.75px) rotate(45deg);
+  transform: translateY(3.5px) rotate(45deg);
 }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar:last-of-type {
-  transform: translateY(-2.75px) rotate(-45deg);
+  transform: translateY(-3.5px) rotate(-45deg);
 }
 
 /* ---------- hero (home) ---------- */
