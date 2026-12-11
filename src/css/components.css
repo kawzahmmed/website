@@ -36,12 +36,19 @@
   width: 2.2rem;
   height: 2.2rem;
   border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--line);
   background: var(--accent);
   color: var(--on-accent);
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 600;
   transition: transform 0.3s var(--ease);
+}
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
 .brand-text {
@@ -199,8 +206,15 @@
   width: min(100%, 23rem);
   aspect-ratio: 4 / 5;
   border-radius: 200px 200px 24px 24px;
+  overflow: hidden;
   background: linear-gradient(150deg, var(--accent-2), var(--accent) 55%, #5e2a12);
   box-shadow: var(--shadow-md);
+}
+.hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 .hero-portrait span {
   font-family: var(--font-display);
@@ -520,8 +534,16 @@
   place-items: center;
   aspect-ratio: 4 / 5;
   border-radius: var(--radius);
+  overflow: hidden;
   background: linear-gradient(160deg, var(--accent-soft), var(--surface-2));
   border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.bio-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 .bio-portrait span {
   font-family: var(--font-display);
