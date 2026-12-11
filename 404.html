@@ -24,6 +24,8 @@
         var t = localStorage.getItem('sn-theme');
         if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = t;
+        var l = localStorage.getItem('sn-lang');
+        if (l && /^(en|es|bn|ja|fr|de|pt)$/.test(l)) document.documentElement.lang = l;
       } catch (e) {}
     })();
   </script>
@@ -39,10 +41,10 @@
     <section class="container notfound">
       <div>
         <p class="notfound-code">404</p>
-        <h1 class="notfound-title">This page has wandered off.</h1>
-        <p>Like several of Stable Night’s characters, it may be on the coast somewhere.
+        <h1 class="notfound-title" data-i18n="notFound.title">This page has wandered off.</h1>
+        <p data-i18n="notFound.body">Like several of Stable Night’s characters, it may be on the coast somewhere.
            Try the home page, or find your way via the books.</p>
-        <a class="btn btn--primary" href="./index.html">Back to home</a>
+        <a class="btn btn--primary" href="./index.html" data-i18n="notFound.cta">Back to home</a>
       </div>
     </section>
   </main>

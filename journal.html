@@ -31,6 +31,8 @@
         var t = localStorage.getItem('sn-theme');
         if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = t;
+        var l = localStorage.getItem('sn-lang');
+        if (l && /^(en|es|bn|ja|fr|de|pt)$/.test(l)) document.documentElement.lang = l;
       } catch (e) {}
     })();
   </script>
@@ -46,9 +48,9 @@
 
     <header class="page-hero">
       <div class="container">
-        <p class="eyebrow">Journal</p>
-        <h1 class="page-title">Notes &amp; essays</h1>
-        <p class="page-lede">
+        <p class="eyebrow" data-i18n="journalPage.eyebrow">Journal</p>
+        <h1 class="page-title" data-i18n="journalPage.title">Notes &amp; essays</h1>
+        <p class="page-lede" data-i18n="journalPage.lede">
           Occasional writing on craft, reading, and the quiet architecture of a
           writing life. Filter by subject, or expand any entry to read it in place.
         </p>
@@ -60,7 +62,7 @@
         <div class="filter-bar" id="post-filters" role="group" aria-label="Filter journal entries"></div>
 
         <div class="post-list" id="post-list" aria-live="polite"></div>
-        <p class="empty-state" id="post-empty" hidden>No entries under this filter yet.</p>
+        <p class="empty-state" id="post-empty" data-i18n="journalPage.empty" hidden>No entries under this filter yet.</p>
       </div>
     </section>
 

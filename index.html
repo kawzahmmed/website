@@ -24,7 +24,7 @@
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" />
 
-  <!-- no-flash theme + JS flag -->
+  <!-- no-flash theme, language + JS flag -->
   <script>
     (function () {
       document.documentElement.classList.add('js');
@@ -32,6 +32,8 @@
         var t = localStorage.getItem('sn-theme');
         if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = t;
+        var l = localStorage.getItem('sn-lang');
+        if (l && /^(en|es|bn|ja|fr|de|pt)$/.test(l)) document.documentElement.lang = l;
       } catch (e) {}
     })();
   </script>
@@ -51,30 +53,30 @@
       <div class="container hero-inner">
 
         <div class="hero-copy">
-          <p class="eyebrow">Novelist &amp; Essayist</p>
-          <h1 class="hero-title">Stories about the places that keep us.</h1>
-          <p class="hero-lede">
+          <p class="eyebrow" data-i18n="home.eyebrow">Novelist &amp; Essayist</p>
+          <h1 class="hero-title" data-i18n="home.title">Stories about the places that keep us.</h1>
+          <p class="hero-lede" data-i18n-html="home.ledeHtml">
             Stable Night writes literary fiction and essays about coastlines,
             inheritance, and the small hours. Her fourth novel,
             <em>A Field Guide to Leaving</em>, arrives in spring 2026.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn--primary" href="./books.html">Explore the books</a>
-            <a class="btn btn--ghost" href="./about.html">About Stable Night</a>
+            <a class="btn btn--primary" href="./books.html" data-i18n="home.ctaBooks">Explore the books</a>
+            <a class="btn btn--ghost" href="./about.html" data-i18n="home.ctaAbout">About Stable Night</a>
           </div>
 
           <ul class="hero-stats">
-            <li><strong>4</strong><span>Novels</span></li>
-            <li><strong>2</strong><span>Collections</span></li>
-            <li><strong>1</strong><span>Wren Prize</span></li>
+            <li><strong>4</strong><span data-i18n="home.statNovels">Novels</span></li>
+            <li><strong>2</strong><span data-i18n="home.statCollections">Collections</span></li>
+            <li><strong>1</strong><span data-i18n="home.statPrize">Wren Prize</span></li>
           </ul>
         </div>
 
         <div class="hero-art">
           <blockquote class="hero-badge">
-            “A writer of rare quiet force.”
-            <cite>— The Wren Review</cite>
+            <span data-i18n="home.quote">“A writer of rare quiet force.”</span>
+            <cite data-i18n="home.quoteCite">— The Wren Review</cite>
           </blockquote>
         </div>
 
@@ -93,11 +95,11 @@
       <div class="container">
         <header class="section-head">
           <div>
-            <p class="eyebrow">From the journal</p>
-            <h2 class="section-title">Notes on craft &amp; life</h2>
+            <p class="eyebrow" data-i18n="home.journalEyebrow">From the journal</p>
+            <h2 class="section-title" data-i18n="home.journalTitle">Notes on craft &amp; life</h2>
           </div>
           <a class="link-arrow" href="./journal.html">
-            All entries <span aria-hidden="true">&rarr;</span>
+            <span data-i18n="home.allEntries">All entries</span> <span aria-hidden="true">&rarr;</span>
           </a>
         </header>
 
@@ -105,18 +107,18 @@
           <article class="post-card reveal">
             <div class="post-head">
               <div class="post-top">
-                <span class="post-tag">Craft</span>
-                <time datetime="2025-04-18">18 April 2025</time>
+                <span class="post-tag" data-i18n="journalPage.tags.Craft">Craft</span>
+                <time datetime="2025-04-18" data-i18n-date>18 April 2025</time>
                 <span aria-hidden="true">&middot;</span>
-                <span>6 min</span>
+                <span data-i18n="journalPage.posts.writing-the-middle.readTime">6 min</span>
               </div>
-              <h3 class="post-title">On writing the middle</h3>
-              <p class="post-excerpt">
+              <h3 class="post-title" data-i18n="journalPage.posts.writing-the-middle.title">On writing the middle</h3>
+              <p class="post-excerpt" data-i18n="journalPage.posts.writing-the-middle.excerpt">
                 Beginnings are a party. Endings are a relief. The middle is where
                 you find out whether you actually have a book.
               </p>
               <a class="post-more" href="./journal.html">
-                <span class="post-more-label">Read</span>
+                <span class="post-more-label" data-i18n="journalPage.read">Read</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
@@ -125,18 +127,18 @@
           <article class="post-card reveal">
             <div class="post-head">
               <div class="post-top">
-                <span class="post-tag">Life</span>
-                <time datetime="2025-03-02">2 March 2025</time>
+                <span class="post-tag" data-i18n="journalPage.tags.Life">Life</span>
+                <time datetime="2025-03-02" data-i18n-date>2 March 2025</time>
                 <span aria-hidden="true">&middot;</span>
-                <span>4 min</span>
+                <span data-i18n="journalPage.posts.notes-from-a-residency.readTime">4 min</span>
               </div>
-              <h3 class="post-title">Notes from a residency</h3>
-              <p class="post-excerpt">
+              <h3 class="post-title" data-i18n="journalPage.posts.notes-from-a-residency.title">Notes from a residency</h3>
+              <p class="post-excerpt" data-i18n="journalPage.posts.notes-from-a-residency.excerpt">
                 Six weeks, one desk, no internet. What actually changed, and what
                 I’d do differently next time.
               </p>
               <a class="post-more" href="./journal.html">
-                <span class="post-more-label">Read</span>
+                <span class="post-more-label" data-i18n="journalPage.read">Read</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
@@ -155,19 +157,19 @@
                  referrerpolicy="no-referrer" />
           </div>
           <div class="bio-body reveal">
-            <p class="eyebrow">About</p>
-            <p>
+            <p class="eyebrow" data-i18n="home.aboutEyebrow">About</p>
+            <p data-i18n-html="home.aboutP1Html">
               Stable Night grew up on the North Yorkshire coast and now lives
               between Whitby and Edinburgh. Her fiction has appeared in
               <em>The Wren Review</em>, <em>Granta</em>, and <em>The Paris Review</em>.
             </p>
-            <p>
+            <p data-i18n-html="home.aboutP2Html">
               Her 2021 novel <em>The Cartographer’s Wife</em> won the Wren Prize
               for Fiction and was a <em>Sunday Times</em> bestseller. She teaches
               fiction at the University of Edinburgh.
             </p>
             <a class="link-arrow" href="./about.html" style="margin-top:0.5rem;">
-              Read the full biography <span aria-hidden="true">&rarr;</span>
+              <span data-i18n="home.readBio">Read the full biography</span> <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </div>
