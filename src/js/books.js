@@ -22,9 +22,9 @@ const FILTERS = [
 function coverMarkup(book) {
   return `
     <div class="cover cover--${book.cover}" role="img"
-         aria-label="Cover of ${book.title} by Elena Marsh">
+         aria-label="Cover of ${book.title} by Stable Night">
       <span class="cover-title">${book.title}</span>
-      <span class="cover-author">Elena Marsh</span>
+      <span class="cover-author">Stable Night</span>
     </div>
   `;
 }

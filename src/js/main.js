@@ -4,7 +4,7 @@
    shadow, scroll reveals, static-form submission, [data-year]
    ============================================================ */
 
-const THEME_KEY = 'em-theme';
+const THEME_KEY = 'sn-theme';
 
 /* ---------- theme ---------- */
 function toggleTheme() {
@@ -39,6 +39,16 @@ if (navToggle && siteNav) {
     if (e.key === 'Escape' && siteNav.classList.contains('is-open')) {
       close();
       navToggle.focus();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (
+      siteNav.classList.contains('is-open') &&
+      !siteNav.contains(e.target) &&
+      !navToggle.contains(e.target)
+    ) {
+      close();
     }
   });
 

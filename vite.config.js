@@ -6,6 +6,11 @@ const r = (p) => fileURLToPath(new URL(p, import.meta.url))
 
 export default defineConfig({
   base: './',
+  server: {
+    host: '0.0.0.0',
+    port: 3000,
+    allowedHosts: true,
+  },
   plugins: [
     handlebars({
       partialDirectory: r('src/partials'),

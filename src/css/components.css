@@ -89,6 +89,7 @@
   justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--ink-2);
@@ -102,11 +103,11 @@
 [data-theme="dark"] .icon-sun { display: none; }
 [data-theme="light"] .icon-moon { display: none; }
 
-/* Updated hamburger menu styles */
+/* Hamburger menu button */
 .nav-toggle {
   display: none;
   flex-direction: column;
-  gap: 5px; 
+  gap: 5px;
 }
 .nav-toggle-bar {
   display: block;
@@ -116,10 +117,10 @@
   background: currentColor;
   transition: transform 0.25s var(--ease);
 }
-.nav-toggle[aria-expanded="true"] .nav-toggle-bar:first-of-type {
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-of-type(2) {
   transform: translateY(3.5px) rotate(45deg);
 }
-.nav-toggle[aria-expanded="true"] .nav-toggle-bar:last-of-type {
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-of-type(3) {
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
