@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stablenight.example/</loc></url>
-  <url><loc>https://stablenight.example/books.html</loc></url>
-  <url><loc>https://stablenight.example/about.html</loc></url>
-  <url><loc>https://stablenight.example/journal.html</loc></url>
-  <url><loc>https://stablenight.example/contact.html</loc></url>
+  <url><loc>https://stablenight.com/</loc></url>
+  <url><loc>https://stablenight.com/books.html</loc></url>
+  <url><loc>https://stablenight.com/about.html</loc></url>
+  <url><loc>https://stablenight.com/journal.html</loc></url>
+  <url><loc>https://stablenight.com/contact.html</loc></url>
 </urlset>
