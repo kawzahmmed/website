@@ -1001,75 +1001,6 @@
   opacity: 0.75;
 }
 
-/* ---------- platform directory (contact) ---------- */
-.platform-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.platform-card {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 1rem 1.15rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  text-decoration: none;
-  color: var(--ink);
-  transition: border-color 0.22s var(--ease), transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
-}
-.platform-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-.platform-icon {
-  display: grid;
-  place-items: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  flex-shrink: 0;
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.platform-icon svg {
-  width: 1.05rem;
-  height: 1.05rem;
-}
-.platform-meta {
-  display: grid;
-  gap: 0.1rem;
-  min-width: 0;
-}
-.platform-name {
-  font-family: var(--font-display);
-  font-size: var(--step-0);
-  font-weight: 600;
-  line-height: 1.25;
-}
-.platform-handle {
-  font-size: var(--step--1);
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.platform-arrow {
-  margin-left: auto;
-  font-size: var(--step-0);
-  color: var(--muted);
-  transition: transform 0.22s var(--ease), color 0.22s var(--ease);
-}
-.platform-card:hover .platform-arrow {
-  color: var(--accent);
-  transform: translate(2px, -2px);
-}
-
 .newsletter { display: grid; gap: 0.7rem; }
 .newsletter label {
   font-size: var(--step--1);
@@ -1130,7 +1061,6 @@
 /* ---------- responsive ---------- */
 @media (max-width: 64rem) {
   .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; }
-  .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 56rem) {
@@ -1195,7 +1125,6 @@
   .footer-nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 0.75rem; }
   .footer-nav a { margin-inline: 0; }
   .footer-social-list a { margin-inline: 0; }
-  .platform-grid { grid-template-columns: 1fr; }
   .newsletter-row { flex-direction: column; }
   .notfound .btn { width: 100%; justify-content: center; }
 }

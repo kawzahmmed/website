@@ -113,27 +113,6 @@ const SOCIAL_LINKS = [
       host.innerHTML = markup;
     });
   }
-
-  const gridHosts = document.querySelectorAll('[data-platform-grid]');
-  if (gridHosts.length) {
-    const markup = SOCIAL_LINKS.map(
-      (s) => `
-        <li>
-          <a class="platform-card reveal" href="${s.href}" target="_blank" rel="noopener noreferrer">
-            <span class="platform-icon">${s.icon}</span>
-            <span class="platform-meta">
-              <span class="platform-name">${s.name}</span>
-              <span class="platform-handle">${s.handle}</span>
-            </span>
-            <span class="platform-arrow" aria-hidden="true">&#8599;</span>
-          </a>
-        </li>
-      `
-    ).join('');
-    gridHosts.forEach((host) => {
-      host.innerHTML = markup;
-    });
-  }
 })();
 
 /* ---------- language / i18n ---------- */
