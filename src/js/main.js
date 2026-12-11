@@ -4,6 +4,9 @@
    shadow, scroll reveals, static-form submission, [data-year]
    ============================================================ */
 
+import { books } from '../data/books.js';
+import { posts } from '../data/posts.js';
+
 const THEME_KEY = 'sn-theme';
 
 /* ---------- theme ---------- */
@@ -57,6 +60,30 @@ if (navToggle && siteNav) {
     if (window.innerWidth > 672) close();
   });
 }
+
+/* ---------- dynamic footer links ---------- */
+(function renderFooterLinks() {
+  const host = document.querySelector('[data-footer-links]');
+  if (!host) return;
+
+  const links = [
+    { href: './index.html', label: 'Home' },
+    { href: './books.html', label: 'Books', count: books.length },
+    { href: './about.html', label: 'About' },
+    { href: './journal.html', label: 'Journal', count: posts.length },
+    { href: './contact.html', label: 'Contact' },
+  ];
+
+  host.innerHTML = links
+    .map((item) => {
+      const meta =
+        typeof item.count === 'number'
+          ? `<span class="footer-link-count">${item.count}</span>`
+          : '';
+      return `<li><a href="${item.href}"><span class="footer-link-label">${item.label}</span><span class="footer-link-meta">${meta}<span class="footer-link-arrow" aria-hidden="true">&rarr;</span></span></a></li>`;
+    })
+    .join('');
+})();
 
 /* ---------- aria-current on active nav link ---------- */
 (function markCurrent() {
