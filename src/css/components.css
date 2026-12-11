@@ -149,29 +149,91 @@
   pointer-events: none;
 }
 
+.hero--banner {
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  border-bottom: 1px solid var(--line);
+  background: #14110e;
+  color: #fff8f2;
+}
+.hero--banner::before {
+  inset: 0;
+  height: 100%;
+  opacity: 1;
+  background:
+    linear-gradient(100deg, rgba(18, 15, 12, 0.86) 0%, rgba(18, 15, 12, 0.68) 44%, rgba(18, 15, 12, 0.28) 74%, rgba(18, 15, 12, 0.18) 100%),
+    linear-gradient(to top, rgba(18, 15, 12, 0.65) 0%, transparent 45%);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  z-index: -2;
+  pointer-events: none;
+}
+
 .hero-inner {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
   gap: clamp(2rem, 5vw, 4.5rem);
 }
+.hero--banner .hero-inner {
+  align-items: end;
+}
 
+.hero--banner .eyebrow {
+  color: #f09264;
+}
 .hero-title {
   max-width: 17ch;
   margin-block: 0.9rem 1.2rem;
   font-size: var(--step-4);
   letter-spacing: -0.03em;
 }
+.hero--banner .hero-title {
+  margin-block: 0.6rem 0.9rem;
+  color: #fff8f2;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+}
 .hero-lede {
   max-width: 46ch;
   font-size: var(--step-1);
   color: var(--ink-2);
+}
+.hero--banner .hero-lede {
+  color: rgba(255, 248, 242, 0.88);
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
   margin-top: 2rem;
+}
+.hero--banner .hero-actions {
+  margin-top: 1.35rem;
+}
+.hero--banner .btn--primary {
+  background: #c9622f;
+  color: #fff8f2;
+}
+.hero--banner .btn--primary:hover {
+  background: #e2794a;
+}
+.hero--banner .btn--ghost {
+  background: rgba(20, 17, 14, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 248, 242, 0.34);
+  color: #fff8f2;
+}
+.hero--banner .btn--ghost:hover {
+  border-color: #f09264;
+  color: #f09264;
 }
 
 .hero-stats {
@@ -182,11 +244,19 @@
   border-top: 1px solid var(--line);
   list-style: none;
 }
+.hero--banner .hero-stats {
+  margin-top: 1.75rem;
+  padding-top: 1.15rem;
+  border-top-color: rgba(255, 248, 242, 0.24);
+}
 .hero-stats li { display: grid; gap: 0.15rem; }
 .hero-stats strong {
   font-family: var(--font-display);
   font-size: var(--step-2);
   font-weight: 600;
+}
+.hero--banner .hero-stats strong {
+  color: #fff8f2;
 }
 .hero-stats span {
   font-size: var(--step--1);
@@ -194,11 +264,18 @@
   text-transform: uppercase;
   color: var(--muted);
 }
+.hero--banner .hero-stats span {
+  color: rgba(255, 248, 242, 0.74);
+}
 
 .hero-art {
   position: relative;
   display: grid;
   place-items: center;
+}
+.hero--banner .hero-art {
+  justify-items: end;
+  align-self: end;
 }
 .hero-portrait {
   display: grid;
@@ -236,6 +313,14 @@
   font-size: 0.95rem;
   line-height: 1.4;
 }
+.hero--banner .hero-badge {
+  position: static;
+  border-color: rgba(255, 248, 242, 0.2);
+  background: rgba(20, 17, 14, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff8f2;
+}
 .hero-badge cite {
   display: block;
   margin-top: 0.5rem;
@@ -246,10 +331,13 @@
   text-transform: uppercase;
   color: var(--muted);
 }
+.hero--banner .hero-badge cite {
+  color: rgba(255, 248, 242, 0.72);
+}
 
 /* ---------- page hero ---------- */
 .page-hero {
-  padding-block: clamp(2.5rem, 6vw, 4.25rem) clamp(1.5rem, 3vw, 2rem);
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 3vw, 1.75rem);
   border-bottom: 1px solid var(--line);
 }
 .page-title { margin-top: 0.6rem; font-size: var(--step-4); }
@@ -261,8 +349,8 @@
 }
 
 /* ---------- sections ---------- */
-.section { padding-block: clamp(3rem, 7vw, 5.5rem); }
-.section--tight { padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 7vw, 5.5rem); }
+.section { padding-block: clamp(2.5rem, 5.5vw, 4.25rem); }
+.section--tight { padding-block: clamp(1.75rem, 3.5vw, 2.5rem) clamp(2.5rem, 5vw, 4rem); }
 .section--alt { background: var(--surface-2); }
 
 .section-head {
@@ -763,7 +851,12 @@
 /* ---------- responsive ---------- */
 @media (max-width: 56rem) {
   .hero-inner { grid-template-columns: 1fr; }
+  .hero--banner { padding-block: clamp(2rem, 5vw, 3rem); }
+  .hero--banner::before {
+    background: linear-gradient(180deg, rgba(18, 15, 12, 0.72) 0%, rgba(18, 15, 12, 0.82) 100%);
+  }
   .hero-art { order: -1; max-width: 20rem; margin-inline: auto; }
+  .hero--banner .hero-art { display: none; }
   .hero-badge { display: none; }
   .bio-grid { grid-template-columns: 1fr; }
   .bio-portrait { position: static; max-width: 20rem; }

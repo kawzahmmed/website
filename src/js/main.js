@@ -77,20 +77,30 @@ if (navToggle && siteNav) {
 })();
 
 /* ---------- scroll reveals ---------- */
-const revealIO = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealIO.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12, rootMargin: '0px 0px -4% 0px' }
-);
+const revealIO = 'IntersectionObserver' in window
+  ? new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealIO.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.01, rootMargin: '0px 0px 40px 0px' }
+    )
+  : null;
 
 export function observeReveals(scope = document) {
-  scope.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => revealIO.observe(el));
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  scope.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (!revealIO || rect.top <= vh + 40) {
+      el.classList.add('is-visible');
+    } else {
+      revealIO.observe(el);
+    }
+  });
 }
 observeReveals();
 

@@ -66,7 +66,10 @@ function cardMarkup(book) {
 
 /* ---------- featured section ---------- */
 const featured = books.find((b) => b.featured);
-if (featuredHost) featuredHost.innerHTML = featuredMarkup(featured);
+if (featuredHost) {
+  featuredHost.innerHTML = featuredMarkup(featured);
+  observeReveals(featuredHost);
+}
 
 /* ---------- grid + filter ---------- */
 function renderGrid(filterKey = 'all') {
