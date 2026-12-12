@@ -78,6 +78,61 @@
       </div>
     </section>
 
+    <!-- ==================== CURRENT STATUS WINDOW ==================== -->
+    <section class="status-strip" aria-label="Writing journey status">
+      <div class="container">
+        <div class="status-window is-open" data-status-window>
+          <div class="status-bar-head">
+            <div class="status-bar-meta">
+              <span class="status-bar-label" data-i18n="home.statusLabel">Current Status</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="status-bar-step" data-i18n="home.statusStep">Step 01 of 03 — Learning</span>
+            </div>
+            <button type="button" class="status-toggle" data-status-toggle aria-expanded="true" aria-controls="status-window-body">
+              <span class="status-toggle-label" data-status-toggle-label data-i18n="home.statusMinimize">Hide details</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="status-window-body" id="status-window-body">
+            <div class="status-window-inner">
+              <div class="status-window-grid">
+                <div class="status-copy">
+                  <p class="status-heading" data-i18n="home.statusHeading">Currently at the Learning step</p>
+                  <p class="status-message" data-i18n="home.statusMessage">
+                    Stable Night — I’m currently in the Learning stage, gathering night stories and refining my craft in the dark hours so I can soon release my first new story or book.
+                  </p>
+                  <a class="link-arrow status-link" href="./journal.html">
+                    <span data-i18n="home.statusAction">Follow night notes</span> <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+
+                <ol class="status-steps" aria-label="Writing milestones">
+                  <li class="is-current">
+                    <span class="status-step-bar" aria-hidden="true"></span>
+                    <span class="status-step-num">01</span>
+                    <span class="status-step-name" data-i18n="home.statusS1">Learning</span>
+                  </li>
+                  <li>
+                    <span class="status-step-bar" aria-hidden="true"></span>
+                    <span class="status-step-num">02</span>
+                    <span class="status-step-name" data-i18n="home.statusS2">Drafting</span>
+                  </li>
+                  <li>
+                    <span class="status-step-bar" aria-hidden="true"></span>
+                    <span class="status-step-num">03</span>
+                    <span class="status-step-name" data-i18n="home.statusS3">New Release</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== LONG-FORM SCROLLING INTRO ==================== -->
     <section class="section story-intro" id="story-intro" data-story-scrolly>
       <div class="container">

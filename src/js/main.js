@@ -539,6 +539,42 @@ document.querySelectorAll('[data-newsletter]').forEach((form) => {
   });
 });
 
+/* ---------- writing status window toggle (home) ---------- */
+(function initStatusWindow() {
+  const win = document.querySelector('[data-status-window]');
+  const btn = win?.querySelector('[data-status-toggle]');
+  const label = win?.querySelector('[data-status-toggle-label]');
+  if (!win || !btn) return;
+
+  const STATUS_KEY = 'sn-status-compact';
+  let isOpen = true;
+  try {
+    isOpen = localStorage.getItem(STATUS_KEY) !== '1';
+  } catch (_) {}
+
+  function sync() {
+    const dict = getDict().home || {};
+    win.classList.toggle('is-open', isOpen);
+    btn.setAttribute('aria-expanded', String(isOpen));
+    if (label) {
+      label.textContent = isOpen
+        ? (dict.statusMinimize || 'Hide details')
+        : (dict.statusExpand || 'Show details');
+    }
+  }
+
+  btn.addEventListener('click', () => {
+    isOpen = !isOpen;
+    try {
+      localStorage.setItem(STATUS_KEY, isOpen ? '0' : '1');
+    } catch (_) {}
+    sync();
+  });
+
+  window.addEventListener('sn:langchange', sync);
+  sync();
+})();
+
 /* ---------- footer year ---------- */
 document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = new Date().getFullYear();

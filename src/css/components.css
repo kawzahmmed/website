@@ -736,6 +736,182 @@
   font-weight: 600;
 }
 
+/* ---------- current status bar / window ---------- */
+.status-strip {
+  padding-top: clamp(1.5rem, 3.2vw, 2.5rem);
+}
+
+.status-window {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.status-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem clamp(1.1rem, 2.5vw, 1.5rem);
+  background: var(--surface-2);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s var(--ease);
+}
+
+.status-window.is-open .status-bar-head {
+  border-bottom-color: var(--line);
+}
+
+.status-bar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.status-bar-label {
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.status-bar-step {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.status-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.status-toggle:hover {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.status-toggle svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  transition: transform 0.28s var(--ease);
+}
+
+.status-window.is-open .status-toggle svg {
+  transform: rotate(180deg);
+}
+
+.status-window-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s var(--ease);
+}
+
+.status-window.is-open .status-window-body {
+  grid-template-rows: 1fr;
+}
+
+.status-window-inner {
+  overflow: hidden;
+}
+
+.status-window-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  align-items: center;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.15rem, 2.5vw, 1.5rem);
+}
+
+.status-copy {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.status-heading {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.status-message {
+  max-width: 60ch;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+
+.status-link {
+  justify-self: start;
+  margin-top: 0.35rem;
+}
+
+.status-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.status-steps li {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.status-step-bar {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+.status-steps li.is-current .status-step-bar {
+  background: var(--accent);
+}
+
+.status-step-num {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.status-steps li.is-current .status-step-num {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.status-step-name {
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.status-steps li.is-current .status-step-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 /* ---------- long-form story scrollytelling (home) ---------- */
 .story-intro {
   padding-block: clamp(3rem, 6.5vw, 5.25rem);
@@ -1401,6 +1577,7 @@
   .story-rail { position: static; }
   .story-rail-nav-wrap { display: none; }
   .js .story-chapter { opacity: 1; transform: none; }
+  .status-window-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 42rem) {
