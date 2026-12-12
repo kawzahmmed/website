@@ -6,11 +6,11 @@
 
   <title>Contact — Stable Night</title>
   <meta name="description"
-        content="Get in touch with novelist Stable Night — for speaking, rights, and press enquiries." />
+        content="Get in touch with Stable Night — for reader notes, reading recommendations, or collaborations." />
   <link rel="canonical" href="https://stablenight.com/contact.html" />
 
   <meta property="og:title" content="Contact — Stable Night" />
-  <meta property="og:description" content="Speaking, rights, and press enquiries." />
+  <meta property="og:description" content="Reach Stable Night directly for notes, questions, or collaborations." />
   <meta property="og:type" content="website" />
 
   <link rel="icon" href="./favicon.ico" sizes="any" />
@@ -51,8 +51,8 @@
         <p class="eyebrow" data-i18n="contactPage.eyebrow">Contact</p>
         <h1 class="page-title" data-i18n="contactPage.title">Get in touch</h1>
         <p class="page-lede" data-i18n="contactPage.lede">
-          For speaking invitations, rights enquiries, or a note about the work —
-          the form below reaches Stable Night directly.
+          For reader notes, book recommendations, or collaborations — the form
+          below reaches Stable Night directly.
         </p>
       </div>
     </header>
@@ -62,7 +62,11 @@
         <div class="contact-grid">
 
           <!-- Form -->
-          <form class="form reveal" data-static-form novalidate>
+          <form class="form reveal" action="https://api.web3forms.com/submit" method="POST" data-web3form novalidate>
+            <input type="hidden" name="access_key" value="499e5aa4-c09f-413e-b81c-91446f52c132" />
+            <input type="hidden" name="from_name" value="Stable Night" />
+            <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
             <div class="field">
               <label for="name" data-i18n="contactPage.name">Name</label>
               <input id="name" name="name" type="text" required autocomplete="name" />
@@ -94,33 +98,20 @@
               <dd><a href="mailto:tales@stablenight.com">tales@stablenight.com</a></dd>
             </dl>
             <dl class="contact-block">
-              <dt data-i18n="contactPage.rights">Rights &amp; permissions</dt>
+              <dt data-i18n="contactPage.rights">Notes &amp; recommendations</dt>
               <dd><a href="mailto:tales@stablenight.com">tales@stablenight.com</a></dd>
             </dl>
             <dl class="contact-block">
-              <dt data-i18n="contactPage.agent">Literary agent</dt>
-              <dd>Mira Okonkwo<br />Bellweather Literary</dd>
+              <dt data-i18n="contactPage.agent">Writing desk</dt>
+              <dd data-i18n="contactPage.deskValue">Essays, craft notes &amp; early drafts</dd>
             </dl>
             <dl class="contact-block">
-              <dt data-i18n="contactPage.based">Based in</dt>
-              <dd data-i18n="contactPage.location">Whitby &amp; Edinburgh</dd>
+              <dt data-i18n="contactPage.based">Quiet hours</dt>
+              <dd data-i18n="contactPage.location">After midnight</dd>
             </dl>
           </div>
 
         </div>
-      </div>
-    </section>
-
-    <section class="section section--alt">
-      <div class="container">
-        <header class="section-head">
-          <div>
-            <p class="eyebrow" data-i18n="contactPage.elsewhere">Elsewhere</p>
-            <h2 class="section-title" data-i18n="contactPage.elsewhereTitle">Across the web</h2>
-          </div>
-        </header>
-
-        <ul class="platform-grid" data-platform-grid></ul>
       </div>
     </section>
 

@@ -355,10 +355,165 @@ export function observeReveals(scope = document) {
 }
 observeReveals();
 
-/* ---------- static-form handling (newsletter + contact) ---------- */
-const FORM_SELECTOR = '[data-static-form], [data-newsletter]';
+/* ---------- long-form story scrollytelling (home) ---------- */
+(function initStoryScrolly() {
+  const section = document.querySelector('[data-story-scrolly]');
+  if (!section) return;
 
-document.querySelectorAll(FORM_SELECTOR).forEach((form) => {
+  const chapters = Array.from(section.querySelectorAll('[data-story-chapter]'));
+  const navLinks = Array.from(section.querySelectorAll('[data-story-link]'));
+  const progressFill = section.querySelector('[data-story-progress]');
+
+  if (!chapters.length) return;
+
+  let activeIndex = 0;
+
+  function setActive(index) {
+    activeIndex = Math.max(0, Math.min(chapters.length - 1, index));
+    chapters.forEach((ch, idx) => {
+      ch.classList.toggle('is-active', idx === activeIndex);
+      ch.classList.toggle('is-past', idx < activeIndex);
+    });
+    navLinks.forEach((link, idx) => {
+      const active = idx === activeIndex;
+      link.classList.toggle('is-active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'step');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  let ticking = false;
+  function updateOnScroll() {
+    ticking = false;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const focusY = vh * 0.42;
+
+    let closestIdx = 0;
+    let closestDist = Infinity;
+
+    chapters.forEach((ch, idx) => {
+      const rect = ch.getBoundingClientRect();
+      const center = rect.top + Math.min(rect.height * 0.35, 140);
+      const dist = Math.abs(center - focusY);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = idx;
+      }
+    });
+
+    setActive(closestIdx);
+
+    if (progressFill) {
+      const secRect = section.getBoundingClientRect();
+      const total = Math.max(1, section.offsetHeight - vh * 0.55);
+      const traveled = vh * 0.35 - secRect.top;
+      const ratio = Math.max(0.08, Math.min(1, traveled / total));
+      progressFill.style.transform = `scaleY(${ratio.toFixed(3)})`;
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateOnScroll);
+    }
+  }
+
+  navLinks.forEach((link, idx) => {
+    link.addEventListener('click', () => setActive(idx));
+  });
+
+  setActive(0);
+  updateOnScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+})();
+
+/* ---------- Web3Forms contact submission ---------- */
+document.querySelectorAll('[data-web3form]').forEach((form) => {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const dict = getDict();
+    const note = form.querySelector('[data-form-note]');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const nameField = form.querySelector('#name');
+    const emailField = form.querySelector('#email');
+    const messageField = form.querySelector('#message');
+
+    if (note) {
+      note.classList.remove('is-error');
+      note.textContent = '';
+    }
+
+    if (nameField && !nameField.value.trim()) {
+      if (note) {
+        note.textContent = dict.form.missingRequired;
+        note.classList.add('is-error');
+      }
+      nameField.focus();
+      return;
+    }
+
+    if (emailField && (!emailField.value.trim() || !emailField.checkValidity())) {
+      if (note) {
+        note.textContent = dict.form.invalidEmail;
+        note.classList.add('is-error');
+      }
+      emailField.focus();
+      return;
+    }
+
+    if (messageField && !messageField.value.trim()) {
+      if (note) {
+        note.textContent = dict.form.missingRequired;
+        note.classList.add('is-error');
+      }
+      messageField.focus();
+      return;
+    }
+
+    const formData = new FormData(form);
+    if (!String(formData.get('subject') || '').trim()) {
+      formData.set('subject', 'New message from stablenight.com');
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (note) note.textContent = dict.form.sending;
+
+    try {
+      const response = await fetch(form.action || 'https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      });
+      const result = await response.json().catch(() => ({}));
+
+      if (response.ok && result.success) {
+        if (note) note.textContent = dict.form.contactSent;
+        form.reset();
+      } else {
+        if (note) {
+          note.textContent = dict.form.contactError;
+          note.classList.add('is-error');
+        }
+      }
+    } catch {
+      if (note) {
+        note.textContent = dict.form.contactError;
+        note.classList.add('is-error');
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+});
+
+/* ---------- static newsletter handling ---------- */
+document.querySelectorAll('[data-newsletter]').forEach((form) => {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
@@ -366,8 +521,13 @@ document.querySelectorAll(FORM_SELECTOR).forEach((form) => {
     const note = form.querySelector('[data-form-note]');
     const email = form.querySelector('input[type="email"]');
 
+    if (note) note.classList.remove('is-error');
+
     if (email && !email.checkValidity()) {
-      if (note) note.textContent = dict.form.invalidEmail;
+      if (note) {
+        note.textContent = dict.form.invalidEmail;
+        note.classList.add('is-error');
+      }
       email.focus();
       return;
     }

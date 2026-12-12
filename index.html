@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>Stable Night — Novelist &amp; Essayist</title>
+  <title>Stable Night — Storyteller, Essayist &amp; Quiet Hours</title>
   <meta name="description"
-        content="Stable Night is a novelist and essayist, author of Salt & Sorrow and The Cartographer's Wife. Winner of the Wren Prize for Fiction." />
+        content="The personal home of Stable Night — his story, why this website exists, craft essays, and late-night writing notes." />
   <link rel="canonical" href="https://stablenight.com/" />
 
-  <meta property="og:title" content="Stable Night — Novelist & Essayist" />
-  <meta property="og:description" content="Novelist and essayist. Author of Salt & Sorrow." />
+  <meta property="og:title" content="Stable Night — Storyteller, Essayist & Quiet Hours" />
+  <meta property="og:description" content="Who Stable Night is, why this website exists, and the stories taking shape in the quiet hours." />
   <meta property="og:type" content="website" />
 
   <link rel="icon" href="./favicon.ico" sizes="any" />
@@ -53,40 +53,172 @@
       <div class="container hero-inner">
 
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="home.eyebrow">Novelist &amp; Essayist</p>
-          <h1 class="hero-title" data-i18n="home.title">Stories about the places that keep us.</h1>
+          <p class="eyebrow" data-i18n="home.eyebrow">Storyteller &amp; Essayist</p>
+          <h1 class="hero-title" data-i18n="home.title">The quiet hours where a story learns to stay.</h1>
           <p class="hero-lede" data-i18n-html="home.ledeHtml">
-            Stable Night writes literary fiction and essays about coastlines,
-            inheritance, and the small hours. Her fourth novel,
-            <em>A Field Guide to Leaving</em>, arrives in spring 2026.
+            People arrive at <em>stablenight.com</em> looking for the person
+            behind the name. This website is Stable Night’s open notebook — a
+            unhurried home for his story, his essays, and the craft taking shape
+            after midnight.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn--primary" href="./books.html" data-i18n="home.ctaBooks">Explore the books</a>
+            <a class="btn btn--primary" href="#story-intro" data-i18n="home.ctaStory">Read his story</a>
             <a class="btn btn--ghost" href="./about.html" data-i18n="home.ctaAbout">About Stable Night</a>
           </div>
-
-          <ul class="hero-stats">
-            <li><strong>4</strong><span data-i18n="home.statNovels">Novels</span></li>
-            <li><strong>2</strong><span data-i18n="home.statCollections">Collections</span></li>
-            <li><strong>1</strong><span data-i18n="home.statPrize">Wren Prize</span></li>
-          </ul>
         </div>
 
         <div class="hero-art">
           <blockquote class="hero-badge">
-            <span data-i18n="home.quote">“A writer of rare quiet force.”</span>
-            <cite data-i18n="home.quoteCite">— The Wren Review</cite>
+            <span data-i18n="home.quote">“Every lasting story begins long before its first line is bound.”</span>
+            <cite data-i18n="home.quoteCite">— Stable Night</cite>
           </blockquote>
         </div>
 
       </div>
     </section>
 
-    <!-- ==================== FEATURED BOOK (dynamic) ==================== -->
-    <section class="section section--tight">
+    <!-- ==================== LONG-FORM SCROLLING INTRO ==================== -->
+    <section class="section story-intro" id="story-intro" data-story-scrolly>
       <div class="container">
-        <div id="featured-book"></div>
+        <div class="story-scrolly">
+
+          <aside class="story-rail">
+            <div class="story-rail-head">
+              <p class="eyebrow" data-i18n="home.storyEyebrow">The Story</p>
+              <h2 class="story-rail-title" data-i18n="home.storyHeading">Who is Stable Night, and why this corner exists.</h2>
+              <p class="story-rail-caption" data-i18n="home.storyCaption">
+                Scroll through four chapters to understand the person behind the handle,
+                the origin of the name, and what unfolds across these pages.
+              </p>
+            </div>
+
+            <div class="story-rail-nav-wrap">
+              <div class="story-progress" aria-hidden="true">
+                <span class="story-progress-fill" data-story-progress></span>
+              </div>
+
+              <nav class="story-nav" aria-label="Story chapters">
+                <ol>
+                  <li>
+                    <a href="#story-ch-1" class="is-active" data-story-link="1">
+                      <span class="story-nav-num">01.</span>
+                      <span data-i18n="home.ch1Nav">Why this place exists</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#story-ch-2" data-story-link="2">
+                      <span class="story-nav-num">02.</span>
+                      <span data-i18n="home.ch2Nav">Behind the name</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#story-ch-3" data-story-link="3">
+                      <span class="story-nav-num">03.</span>
+                      <span data-i18n="home.ch3Nav">Inside these pages</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#story-ch-4" data-story-link="4">
+                      <span class="story-nav-num">04.</span>
+                      <span data-i18n="home.ch4Nav">The road ahead</span>
+                    </a>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+          </aside>
+
+          <div class="story-chapters">
+            <article class="story-chapter is-active" id="story-ch-1" data-story-chapter="1">
+              <header class="story-chapter-head">
+                <span class="story-chapter-index">01</span>
+                <span class="story-chapter-kicker" data-i18n="home.ch1Kicker">Origin</span>
+              </header>
+              <h3 class="story-chapter-title" data-i18n="home.ch1Title">A home built outside the noise</h3>
+              <p data-i18n="home.ch1P1">
+                Most corners of the internet are designed for speed — quick reactions,
+                vanishing timelines, and thoughts forgotten before morning. Stable Night
+                was built to move at the opposite pace: a deliberate, quiet room on the
+                open web where writing can breathe and a reader can arrive without haste.
+              </p>
+              <p data-i18n="home.ch1P2">
+                When someone types stablenight.com into a browser, they usually want
+                to know the person behind the handle — not a storefront, not a pitch,
+                just an honest account of who he is, what he cares about, and why he
+                keeps coming back to the blank page.
+              </p>
+            </article>
+
+            <article class="story-chapter" id="story-ch-2" data-story-chapter="2">
+              <header class="story-chapter-head">
+                <span class="story-chapter-index">02</span>
+                <span class="story-chapter-kicker" data-i18n="home.ch2Kicker">The Name</span>
+              </header>
+              <h3 class="story-chapter-title" data-i18n="home.ch2Title">Why “Stable Night”</h3>
+              <p data-i18n="home.ch2P1">
+                Every writer has an hour when the static finally drops out of the air.
+                For him, that hour comes late at night — after conversations fade,
+                screens dim, and the mind stops performing for anyone else.
+              </p>
+              <p data-i18n="home.ch2P2">
+                “Stable Night” is a tribute to that steady darkness: not lonely or bleak,
+                but grounded and clear. It is the stretch of hours where stray questions,
+                half-heard dialogue, and stubborn curiosity settle long enough to become
+                real sentences.
+              </p>
+            </article>
+
+            <article class="story-chapter" id="story-ch-3" data-story-chapter="3">
+              <header class="story-chapter-head">
+                <span class="story-chapter-index">03</span>
+                <span class="story-chapter-kicker" data-i18n="home.ch3Kicker">The Website</span>
+              </header>
+              <h3 class="story-chapter-title" data-i18n="home.ch3Title">What lives inside this space</h3>
+              <p data-i18n-html="home.ch3P1Html">
+                This site brings together the threads of a creative life in progress.
+                In the <a href="./journal.html">Journal</a>, you’ll find essays on
+                patience, drafts, and learning how stories hold together. On the
+                <a href="./about.html">About</a> page, you can trace the milestones and
+                convictions shaping his voice.
+              </p>
+              <p data-i18n-html="home.ch3P2Html">
+                Every page is meant to be comfortable to spend time in — offered across
+                seven languages, tuned for both warm daylight and dark late-night
+                reading, and paired with a direct line on the
+                <a href="./contact.html">Contact</a> page for real conversations.
+              </p>
+            </article>
+
+            <article class="story-chapter" id="story-ch-4" data-story-chapter="4">
+              <header class="story-chapter-head">
+                <span class="story-chapter-index">04</span>
+                <span class="story-chapter-kicker" data-i18n="home.ch4Kicker">Looking Ahead</span>
+              </header>
+              <h3 class="story-chapter-title" data-i18n="home.ch4Title">Still in the making</h3>
+              <p data-i18n="home.ch4P1">
+                Stable Night is still at the start of his larger writing journey. Rather
+                than waiting until everything feels polished and finished behind closed
+                doors, this website keeps the light on while the work is still growing —
+                note by note, essay by essay, scene by scene.
+              </p>
+              <p data-i18n="home.ch4P2">
+                Whether you arrived out of curiosity, found a link from another
+                platform, or simply wanted a quiet place to read for a few minutes,
+                you’re welcome here.
+              </p>
+              <div class="story-chapter-actions">
+                <a class="link-arrow" href="./journal.html">
+                  <span data-i18n="home.storyCtaJournal">Explore the journal</span> <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a class="link-arrow" href="./contact.html">
+                  <span data-i18n="home.storyCtaContact">Write a note</span> <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -115,7 +247,7 @@
               <h3 class="post-title" data-i18n="journalPage.posts.writing-the-middle.title">On writing the middle</h3>
               <p class="post-excerpt" data-i18n="journalPage.posts.writing-the-middle.excerpt">
                 Beginnings are a party. Endings are a relief. The middle is where
-                you find out whether you actually have a book.
+                you find out whether you actually have a story.
               </p>
               <a class="post-more" href="./journal.html">
                 <span class="post-more-label" data-i18n="journalPage.read">Read</span>
@@ -157,19 +289,19 @@
                  referrerpolicy="no-referrer" />
           </div>
           <div class="bio-body reveal">
-            <p class="eyebrow" data-i18n="home.aboutEyebrow">About</p>
+            <p class="eyebrow" data-i18n="home.aboutEyebrow">Behind the Desk</p>
             <p data-i18n-html="home.aboutP1Html">
-              Stable Night grew up on the North Yorkshire coast and now lives
-              between Whitby and Edinburgh. Her fiction has appeared in
-              <em>The Wren Review</em>, <em>Granta</em>, and <em>The Paris Review</em>.
+              Stable Night is a storyteller, essayist, and patient reader who believes
+              that good work grows slowly — in late-night notebooks, honest drafts,
+              and careful attention to ordinary life.
             </p>
             <p data-i18n-html="home.aboutP2Html">
-              Her 2021 novel <em>The Cartographer’s Wife</em> won the Wren Prize
-              for Fiction and was a <em>Sunday Times</em> bestseller. She teaches
-              fiction at the University of Edinburgh.
+              This website gathers his ongoing notes on craft, the story of how he
+              began writing, and an open invitation to stay connected as new chapters
+              take shape.
             </p>
             <a class="link-arrow" href="./about.html" style="margin-top:0.5rem;">
-              <span data-i18n="home.readBio">Read the full biography</span> <span aria-hidden="true">&rarr;</span>
+              <span data-i18n="home.readBio">Read the full story</span> <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </div>
@@ -181,6 +313,5 @@
   {{> footer }}
 
   <script type="module" src="/src/js/main.js"></script>
-  <script type="module" src="/src/js/books.js"></script>
 </body>
 </html>

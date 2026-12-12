@@ -1,6 +1,6 @@
 /* ============================================================
-   books.js — renders featured book + filterable grid
-   Used on: index.html (featured only) and books.html
+   books.js — renders spotlight read + filterable reading shelf
+   Used on: books.html
    ============================================================ */
 
 import { books } from '../data/books.js';
@@ -12,16 +12,17 @@ const gridHost = document.getElementById('book-grid');
 const filterHost = document.getElementById('book-filters');
 const emptyHost = document.getElementById('book-empty');
 
-const FILTER_KEYS = ['all', 'novel', 'essays', 'stories'];
+const FILTER_KEYS = ['all', 'novel', 'webnovel'];
 let currentFilter = 'all';
 
 /* ---------- markup helpers ---------- */
 function coverMarkup(book) {
   return `
-    <div class="cover cover--${book.cover}" role="img"
-         aria-label="Cover of ${book.title} by Stable Night">
-      <span class="cover-title">${book.title}</span>
-      <span class="cover-author">Stable Night</span>
+    <div class="cover cover--art cover--${book.coverClass}">
+      <img src="${book.coverImage}"
+           alt="Cover artwork for ${book.title} by ${book.author}"
+           loading="lazy"
+           referrerpolicy="no-referrer" />
     </div>
   `;
 }
@@ -31,7 +32,9 @@ function featuredMarkup(book) {
   const b = getDict().booksPage;
   const genre = b.genres?.[book.genre] || book.genre;
   const status = b.statuses?.[book.status] || book.status;
+  const length = b.lengths?.[book.length] || book.length;
   const blurb = b.blurbs?.[book.id] || book.blurb;
+  const note = b.notes?.[book.id] || book.note;
 
   return `
     <div class="featured-book-inner reveal">
@@ -39,12 +42,14 @@ function featuredMarkup(book) {
       <div>
         <p class="eyebrow">${b.featured}</p>
         <h2 class="featured-title">${book.title}</h2>
+        <p class="featured-author">${b.byPrefix} ${book.author}</p>
         <p class="featured-blurb">${blurb}</p>
+        ${note ? `<p class="featured-note">${note}</p>` : ''}
         <dl class="book-facts">
+          <div><dt>${b.authorLabel}</dt><dd>${book.author}</dd></div>
           <div><dt>${b.published}</dt><dd>${book.year}</dd></div>
           <div><dt>${b.genre}</dt><dd>${genre}</dd></div>
-          <div><dt>${b.publisher}</dt><dd>${book.publisher}</dd></div>
-          <div><dt>${b.pages}</dt><dd>${book.pages}</dd></div>
+          <div><dt>${b.lengthLabel}</dt><dd>${length}</dd></div>
         </dl>
         <p class="book-status" style="margin-top:1.1rem;">${status}</p>
       </div>
@@ -56,15 +61,19 @@ function cardMarkup(book) {
   const b = getDict().booksPage;
   const genre = b.genres?.[book.genre] || book.genre;
   const status = b.statuses?.[book.status] || book.status;
+  const length = b.lengths?.[book.length] || book.length;
   const blurb = b.blurbs?.[book.id] || book.blurb;
+  const note = b.notes?.[book.id] || book.note;
 
   return `
     <article class="book-card reveal">
       ${coverMarkup(book)}
       <div class="book-meta">
+        <p class="book-author">${book.author}</p>
         <h3 class="book-title">${book.title}</h3>
-        <p class="book-sub">${genre} &middot; ${book.year}</p>
+        <p class="book-sub">${genre} &middot; ${book.year} &middot; ${length}</p>
         <p class="book-blurb">${blurb}</p>
+        ${note ? `<p class="book-note">${note}</p>` : ''}
         <p class="book-status">${status}</p>
       </div>
     </article>
@@ -85,13 +94,11 @@ function renderGrid(filterKey = currentFilter) {
   if (!gridHost) return;
   currentFilter = filterKey;
   const list =
-    filterKey === 'all' ?
-    books :
-    books.filter((b) => b.tags.includes(filterKey));
+    filterKey === 'all'
+      ? books
+      : books.filter((b) => b.tags.includes(filterKey));
 
-  gridHost.innerHTML = list.length ?
-    list.map(cardMarkup).join('') :
-    '';
+  gridHost.innerHTML = list.length ? list.map(cardMarkup).join('') : '';
 
   if (emptyHost) emptyHost.hidden = list.length > 0;
   observeReveals(gridHost);
