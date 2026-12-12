@@ -539,8 +539,9 @@ document.querySelectorAll('[data-newsletter]').forEach((form) => {
   });
 });
 
-/* ---------- writing status window toggle (home) ---------- */
+/* ---------- writing status window toggle + 3D lantern tilt (home) ---------- */
 (function initStatusWindow() {
+  const stage = document.querySelector('[data-status-stage]');
   const win = document.querySelector('[data-status-window]');
   const btn = win?.querySelector('[data-status-toggle]');
   const label = win?.querySelector('[data-status-toggle-label]');
@@ -573,6 +574,52 @@ document.querySelectorAll('[data-newsletter]').forEach((form) => {
 
   window.addEventListener('sn:langchange', sync);
   sync();
+
+  if (!stage) return;
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+  if (reducedMotion || !finePointer) return;
+
+  let curX = 0;
+  let curY = 0;
+  let targetX = 0;
+  let targetY = 0;
+  let rafId = 0;
+
+  function tick() {
+    curX += (targetX - curX) * 0.12;
+    curY += (targetY - curY) * 0.12;
+    win.style.setProperty('--tilt-x', `${curX.toFixed(2)}deg`);
+    win.style.setProperty('--tilt-y', `${curY.toFixed(2)}deg`);
+
+    if (Math.abs(targetX - curX) > 0.01 || Math.abs(targetY - curY) > 0.01) {
+      rafId = window.requestAnimationFrame(tick);
+    } else {
+      rafId = 0;
+    }
+  }
+
+  function schedule() {
+    if (!rafId) rafId = window.requestAnimationFrame(tick);
+  }
+
+  stage.addEventListener('pointermove', (e) => {
+    const rect = win.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    win.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+    win.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+    targetX = (0.5 - ny) * 4.2;
+    targetY = (nx - 0.5) * 4.8;
+    schedule();
+  });
+
+  stage.addEventListener('pointerleave', () => {
+    targetX = 0;
+    targetY = 0;
+    schedule();
+  });
 })();
 
 /* ---------- footer year ---------- */
